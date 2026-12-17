@@ -1,0 +1,1593 @@
+/* ==========================================
+
+   BRÚJULA UNI
+
+   EXPLORADOR DE ESTUDIANTES
+
+   Identidad oficial de components
+
+   ========================================== */
+
+.capa {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9000;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  font-family: var(--br-font-cuerpo);
+
+  color: var(--br-texto);
+}
+
+.fondo {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+
+  background: color-mix(
+    in srgb,
+
+    var(--br-texto) 40%,
+
+    transparent
+  );
+
+  cursor: default;
+}
+
+.panel {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: min(510px, 100vw);
+
+  height: 100dvh;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: var(--br-superficie);
+
+  color: var(--br-texto);
+
+  box-shadow: -16px 0 50px
+    color-mix(
+      in srgb,
+
+      var(--br-texto) 15%,
+
+      transparent
+    );
+}
+
+/* ==========================================
+
+   APERTURA Y CIERRE
+
+   Movimiento corto de 24 px
+
+   ========================================== */
+
+.entrando .fondo {
+  animation: fondoEntrada 220ms ease-out both;
+}
+
+.entrando .panel {
+  animation: panelEntrada 230ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.saliendo {
+  pointer-events: none;
+}
+
+.saliendo .fondo {
+  animation: fondoSalida 180ms ease-in both;
+}
+
+.saliendo .panel {
+  animation: panelSalida 180ms ease-in both;
+}
+
+/* ==========================================
+
+   ENCABEZADO
+
+   ========================================== */
+
+.encabezado {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  flex-shrink: 0;
+
+  padding: 24px 25px 21px;
+
+  border-bottom: 1px solid var(--br-borde);
+
+  background: var(--br-superficie);
+}
+
+.encabezadoTexto {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.encabezadoTexto h2 {
+  margin: 0;
+
+  outline: none;
+
+  font-family: var(--br-font-titulo);
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  letter-spacing: -0.5px;
+
+  color: var(--br-titulo);
+
+  overflow-wrap: anywhere;
+}
+
+.encabezadoTexto p {
+  margin: 9px 0 0;
+
+  color: var(--br-secundario);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  line-height: 1.55;
+}
+
+.cerrar {
+  display: grid;
+
+  place-items: center;
+
+  width: 37px;
+
+  height: 37px;
+
+  flex: 0 0 37px;
+
+  padding: 0;
+
+  border: 1px solid var(--br-borde);
+
+  border-radius: 9px;
+
+  background: var(--br-superficie);
+
+  color: var(--br-secundario);
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.cerrar:hover {
+  background: var(--br-destacado);
+
+  border-color: var(--br-borde-destacado);
+
+  color: var(--br-rojo);
+}
+
+/* ==========================================
+
+   HERRAMIENTAS
+
+   ========================================== */
+
+.herramientas {
+  display: grid;
+
+  gap: 19px;
+
+  flex-shrink: 0;
+
+  padding: 23px 25px;
+
+  background: var(--br-fondo);
+
+  border-bottom: 1px solid var(--br-borde);
+}
+
+/* ==========================================
+
+   BUSCADOR — IDENTIDAD BRÚJULA UNI
+
+   Floating label dinámico
+
+   ========================================== */
+
+.busqueda {
+  position: relative;
+
+  width: 100%;
+
+  height: 51px;
+
+  min-width: 0;
+}
+
+/* Campo de entrada */
+
+.busqueda input {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  height: 100%;
+
+  min-width: 0;
+
+  padding: 0 38px 0 44px;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: transparent;
+
+  color: var(--br-texto);
+
+  caret-color: var(--br-rojo);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 14px;
+
+  font-weight: 400;
+}
+
+/* Contorno real del buscador */
+
+.contornoBusqueda {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 8px;
+
+  background: var(--br-superficie);
+
+  pointer-events: none;
+
+  transition: border-color 180ms ease;
+}
+
+/* Espacio reservado para la etiqueta flotante */
+
+.contornoBusqueda legend {
+  display: block;
+
+  width: auto;
+
+  max-width: 0.01px;
+
+  height: 0;
+
+  margin: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  visibility: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    max-width 180ms ease,
+    padding 180ms ease;
+}
+
+.contornoBusqueda legend span {
+  display: inline-block;
+
+  padding: 0 2px;
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  line-height: 0;
+
+  white-space: nowrap;
+}
+
+/* Icono */
+
+.iconoBusqueda {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 14px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--br-texto-secundario);
+
+  pointer-events: none;
+}
+
+/* Etiqueta en estado normal */
+
+.busqueda label {
+  position: absolute;
+
+  z-index: 3;
+
+  top: 50%;
+
+  left: 44px;
+
+  display: block;
+
+  max-width: calc(100% - 80px);
+
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  background: transparent;
+
+  color: var(--br-texto-secundario);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 13px;
+
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  pointer-events: none;
+
+  transition:
+    top 180ms ease,
+    left 180ms ease,
+    font-size 180ms ease,
+    color 180ms ease;
+}
+
+/* ==========================================
+
+   AL RECIBIR EL FOCO
+
+   ========================================== */
+
+/* Todo el contorno cambia a granate */
+
+.busqueda input:focus ~ .contornoBusqueda {
+  border-color: var(--br-rojo);
+
+  border-width: 2px;
+
+  box-shadow: none;
+}
+
+/* Apertura natural del borde */
+
+.busqueda input:focus ~ .contornoBusqueda legend,
+.busqueda input:not(:placeholder-shown) ~ .contornoBusqueda legend {
+  max-width: calc(100% - 30px);
+
+  padding: 0 4px;
+}
+
+/* La etiqueta asciende */
+
+.busqueda input:focus ~ label,
+.busqueda input:not(:placeholder-shown) ~ label {
+  top: 0;
+
+  left: 17px;
+
+  max-width: calc(100% - 35px);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+/* Etiqueta granate únicamente con foco */
+
+.busqueda input:focus ~ label {
+  color: var(--br-rojo);
+}
+
+/* ==========================================
+
+   CAMPO CON TEXTO, PERO SIN FOCO
+
+   ========================================== */
+
+.busqueda input:not(:focus):not(:placeholder-shown) ~ .contornoBusqueda {
+  border-color: var(--br-borde-destacado);
+
+  border-width: 1px;
+}
+
+.busqueda input:not(:focus):not(:placeholder-shown) ~ label {
+  color: var(--br-texto-secundario);
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .contornoBusqueda,
+  .contornoBusqueda legend,
+  .busqueda label {
+    transition: none;
+  }
+}
+
+/* ==========================================
+
+   FILTRO POR CARRERA
+
+   ========================================== */
+
+.filtro {
+  position: relative;
+
+  display: grid;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.filtroEtiqueta {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: var(--br-texto);
+}
+
+.filtroEtiqueta svg {
+  color: var(--br-rojo);
+}
+
+.filtroBoton,
+.filtroUnico {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-height: 46px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 8px;
+
+  background: var(--br-superficie);
+
+  color: var(--br-texto);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  text-align: left;
+}
+
+.filtroBoton {
+  cursor: pointer;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.filtroBoton:hover {
+  border-color: var(--br-rojo);
+}
+
+.filtroBoton[aria-expanded="true"] {
+  border-color: var(--br-rojo);
+
+  box-shadow: 0 0 0 2px
+    color-mix(
+      in srgb,
+
+      var(--br-rojo) 7%,
+
+      transparent
+    );
+}
+
+.filtroBoton > span,
+.filtroUnico > span {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.filtroBoton > svg {
+  flex-shrink: 0;
+
+  color: var(--br-rojo);
+
+  transition: transform 180ms ease;
+}
+
+.chevronAbierto {
+  transform: rotate(180deg);
+}
+
+.filtroUnico {
+  border-color: var(--br-borde);
+
+  cursor: default;
+}
+
+/* ==========================================
+
+   MENÚ PERSONALIZADO DE CARRERAS
+
+   ========================================== */
+
+.menuCarreras {
+  position: absolute;
+
+  z-index: 12;
+
+  top: calc(100% + 7px);
+
+  left: 0;
+
+  width: 100%;
+
+  max-height: min(350px, 43dvh);
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  padding: 7px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 10px;
+
+  background: var(--br-superficie);
+
+  box-shadow: 0 14px 32px
+    color-mix(
+      in srgb,
+
+      var(--br-texto) 16%,
+
+      transparent
+    );
+
+  animation: menuEntrada 170ms ease-out both;
+}
+
+.opcionCarrera {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+
+  min-height: 46px;
+
+  padding: 11px 13px;
+
+  border: 0;
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: var(--br-texto);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  line-height: 1.45;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.opcionCarrera + .opcionCarrera {
+  margin-top: 3px;
+}
+
+.opcionCarrera > span {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.opcionCarrera > svg {
+  flex-shrink: 0;
+
+  color: var(--br-rojo);
+}
+
+.opcionCarrera:hover {
+  background: var(--br-fondo);
+}
+
+.opcionActiva,
+.opcionActiva:hover {
+  background: var(--br-destacado);
+
+  color: var(--br-rojo);
+
+  font-weight: 600;
+}
+
+/* ==========================================
+
+   RESULTADOS
+
+   ========================================== */
+
+.barraResultados {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  min-height: 48px;
+
+  padding: 9px 25px;
+
+  border-bottom: 1px solid var(--br-borde);
+
+  background: var(--br-superficie);
+
+  color: var(--br-secundario);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.actualizando {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--br-rojo);
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+/* ==========================================
+
+   LISTADO DE ESTUDIANTES
+
+   ========================================== */
+
+.lista {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  background: var(--br-superficie);
+}
+
+.estudiante {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  width: 100%;
+
+  min-height: 78px;
+
+  padding: 15px 25px;
+
+  border: 0;
+
+  border-bottom: 1px solid var(--br-borde);
+
+  background: var(--br-superficie);
+
+  color: var(--br-texto);
+
+  font-family: var(--br-font-cuerpo);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  animation: filaEntrada 210ms ease-out both;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.estudiante:hover:not(:disabled) {
+  background: var(--br-fondo);
+}
+
+.estudiante:disabled {
+  cursor: default;
+}
+
+.estudianteActual,
+.estudianteActual:hover {
+  background: var(--br-destacado);
+}
+
+.avatar {
+  display: grid;
+
+  place-items: center;
+
+  width: 42px;
+
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  border-radius: 50%;
+
+  background: var(--br-icono-fondo);
+
+  color: var(--br-rojo);
+}
+
+.estudianteActual .avatar {
+  background: var(--br-superficie-elevada);
+}
+
+.datos {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.datos strong {
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.35;
+
+  color: var(--br-texto);
+}
+
+.datos > span {
+  color: var(--br-secundario);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.actual {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  padding: 6px 9px;
+
+  border-radius: 6px;
+
+  background: var(--br-superficie-elevada);
+
+  color: var(--br-rojo);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.flecha {
+  flex-shrink: 0;
+
+  color: var(--br-secundario);
+
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.estudiante:hover:not(:disabled) .flecha {
+  color: var(--br-rojo);
+
+  transform: translateX(4px);
+}
+
+/* ==========================================
+
+   CARGAR MÁS RESULTADOS
+
+   ========================================== */
+
+.masResultados {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 22px 15px 28px;
+
+  background: var(--br-fondo);
+}
+
+.masResultados > span {
+  color: var(--br-secundario);
+
+  font-size: 12px;
+}
+
+.masResultados button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 8px;
+
+  background: var(--br-superficie);
+
+  color: var(--br-rojo);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.masResultados button:hover {
+  background: var(--br-destacado);
+}
+
+/* ==========================================
+
+   ESTADOS Y AVISOS
+
+   ========================================== */
+
+.estado {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 235px;
+
+  padding: 28px;
+
+  text-align: center;
+
+  color: var(--br-secundario);
+}
+
+.estado > svg {
+  color: var(--br-rojo);
+}
+
+.estado strong {
+  color: var(--br-titulo);
+
+  font-family: var(--br-font-titulo);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.45;
+}
+
+.estado p {
+  max-width: 340px;
+
+  margin: 0;
+
+  color: var(--br-secundario);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+.estado button {
+  min-height: 38px;
+
+  margin-top: 5px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 7px;
+
+  background: var(--br-superficie);
+
+  color: var(--br-rojo);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.estado button:hover {
+  background: var(--br-destacado);
+}
+
+.avisoGuardando,
+.avisoError {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px 25px;
+
+  font-size: 12px;
+
+  line-height: 1.55;
+}
+
+.avisoGuardando {
+  background: var(--br-destacado);
+
+  color: var(--br-texto);
+}
+
+.avisoError {
+  background: var(--br-destacado);
+
+  color: var(--br-texto-institucional);
+}
+
+.avisoGuardando svg,
+.avisoError svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+/* ==========================================
+
+   SKELETON LOADING
+
+   ========================================== */
+
+.skeletonLista {
+  width: 100%;
+}
+
+.skeletonFila {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 78px;
+
+  padding: 15px 25px;
+
+  border-bottom: 1px solid var(--br-borde);
+}
+
+.skeleton {
+  position: relative;
+
+  display: block;
+
+  overflow: hidden;
+
+  border-radius: 6px;
+
+  background: var(--br-destacado);
+}
+
+.skeleton::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(
+      in srgb,
+
+      var(--br-superficie) 78%,
+
+      transparent
+    ),
+    transparent
+  );
+
+  animation: brillo 1300ms ease-in-out infinite;
+}
+
+.skeletonAvatar {
+  width: 42px;
+
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  border-radius: 50%;
+}
+
+.skeletonContenido {
+  display: grid;
+
+  flex: 1;
+
+  gap: 10px;
+}
+
+.skeletonNombre {
+  width: 61%;
+
+  height: 13px;
+}
+
+.skeletonCarrera {
+  width: 39%;
+
+  height: 10px;
+}
+
+.skeletonFila:nth-child(2n) .skeletonNombre {
+  width: 49%;
+}
+
+.skeletonFila:nth-child(3n) .skeletonCarrera {
+  width: 52%;
+}
+
+/* ==========================================
+
+   CONFIRMACIÓN DE CAMBIO
+
+   ========================================== */
+
+.confirmacionFondo {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 5;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 20px;
+
+  background: color-mix(
+    in srgb,
+
+    var(--br-texto) 45%,
+
+    transparent
+  );
+}
+
+.confirmacion {
+  width: 100%;
+
+  max-width: 430px;
+
+  padding: 26px;
+
+  border: 1px solid var(--br-borde);
+
+  border-radius: 13px;
+
+  background: var(--br-superficie);
+
+  box-shadow: 0 20px 42px
+    color-mix(
+      in srgb,
+
+      var(--br-texto) 16%,
+
+      transparent
+    );
+}
+
+.confirmacion > svg {
+  color: var(--br-rojo);
+}
+
+.confirmacion h3 {
+  margin: 14px 0 9px;
+
+  color: var(--br-titulo);
+
+  font-family: var(--br-font-titulo);
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+}
+
+.confirmacion p {
+  margin: 0;
+
+  color: var(--br-secundario);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 13px;
+
+  line-height: 1.65;
+}
+
+.confirmacionAcciones {
+  display: flex;
+
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: 24px;
+}
+
+.confirmacionAcciones button {
+  min-height: 40px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--br-borde-destacado);
+
+  border-radius: 7px;
+
+  background: var(--br-superficie);
+
+  color: var(--br-texto);
+
+  font-family: var(--br-font-cuerpo);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.confirmacionAcciones button:hover {
+  background: var(--br-destacado);
+}
+
+.confirmacionAcciones .confirmar {
+  border-color: var(--br-rojo);
+
+  background: var(--br-rojo);
+
+  color: var(--br-superficie);
+}
+
+.confirmacionAcciones .confirmar:hover {
+  background: var(--br-texto-institucional);
+}
+
+.confirmacionAcciones button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+/* ==========================================
+
+   ACCESIBILIDAD
+
+   ========================================== */
+
+.cerrar:focus-visible,
+.filtroBoton:focus-visible,
+.opcionCarrera:focus-visible,
+.estudiante:focus-visible,
+.masResultados button:focus-visible,
+.estado button:focus-visible,
+.confirmacionAcciones button:focus-visible {
+  outline: 2px solid var(--br-rojo);
+
+  outline-offset: 2px;
+}
+
+/* ==========================================
+
+   ANIMACIONES
+
+   ========================================== */
+
+@keyframes fondoEntrada {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fondoSalida {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes panelEntrada {
+  from {
+    opacity: 0;
+
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+}
+
+@keyframes panelSalida {
+  from {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translateX(24px);
+  }
+}
+
+@keyframes menuEntrada {
+  from {
+    opacity: 0;
+
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes filaEntrada {
+  from {
+    opacity: 0;
+
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes brillo {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.girando {
+  animation: girar 950ms linear infinite;
+}
+
+/* ==========================================
+
+   RESPONSIVE
+
+   ========================================== */
+
+@media (max-width: 600px) {
+  .panel {
+    width: 100vw;
+
+    box-shadow: none;
+  }
+
+  .encabezado {
+    padding: 22px 18px 19px;
+  }
+
+  .encabezadoTexto h2 {
+    font-size: 21px;
+  }
+
+  .herramientas {
+    padding: 20px 18px;
+
+    gap: 17px;
+  }
+
+  .barraResultados {
+    padding: 8px 18px;
+  }
+
+  .estudiante {
+    padding: 14px 18px;
+  }
+
+  .skeletonFila {
+    padding: 14px 18px;
+  }
+
+  .avisoGuardando,
+  .avisoError {
+    padding: 12px 18px;
+  }
+
+  .confirmacionFondo {
+    padding: 14px;
+  }
+}
+
+/* ==========================================
+
+   MOVIMIENTO REDUCIDO
+
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .entrando .fondo,
+  .entrando .panel,
+  .saliendo .fondo,
+  .saliendo .panel,
+  .menuCarreras,
+  .estudiante,
+  .skeleton::after,
+  .girando {
+    animation: none;
+  }
+
+  .cerrar,
+  .busqueda input,
+  .contornoBusqueda,
+  .contornoBusqueda legend,
+  .busqueda label,
+  .filtroBoton,
+  .filtroBoton > svg,
+  .opcionCarrera,
+  .estudiante,
+  .flecha {
+    transition: none;
+  }
+}
+
+/* ==========================================
+
+   LISTADO DE ESTUDIANTES
+
+   Identificación visual sin elementos redundantes
+
+   ========================================== */
+
+/* Ocultar la etiqueta "Actual" y las flechas */
+
+.actual,
+.flecha {
+  display: none;
+}
+
+/* Estudiante cuyo expediente está abierto */
+
+.estudianteActual,
+.estudianteActual:hover {
+  background: var(--br-destacado);
+
+  cursor: default;
+}
+
+/* Estudiantes disponibles para seleccionar */
+
+.estudiante:not(:disabled) {
+  cursor: pointer;
+}
+
+.estudiante:not(:disabled):hover {
+  background: var(--br-fondo);
+}
+
+/* Navegación accesible con teclado */
+
+.estudiante:not(:disabled):focus-visible {
+  background: var(--br-fondo);
+
+  outline: 2px solid var(--br-rojo);
+
+  outline-offset: -2px;
+}

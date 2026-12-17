@@ -22,6 +22,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/personasOrganizacionesrc/app/personasOrganizaciones/personas/nuevo/page.jsxpersonas/nuevo/page.jsx", "src/app/convenios/page.jsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/personasOrganizacionesrc/app/personasOrganizaciones/personas/nuevo/page.jsxpersonas/nuevo/page.jsx", "src/app/convenios/page.jsx", "src/app/api/brujula/sesion/route.js"],
   "exclude": ["node_modules"]
 }

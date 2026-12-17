@@ -1,0 +1,40 @@
+/* Brújula UNI — editor de publicaciones */
+.brp-editor { border: 1px solid #E9E3D6; border-radius: 9px; overflow: hidden; background: #fff; }
+.brp-editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px; background: #F7F4EC; border-bottom: 1px solid #E9E3D6; }
+.brp-editor-toolbar button, .brp-editor-link button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; min-width: 36px; padding: 6px 9px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #716C65; font: inherit; font-size: 12px; cursor: pointer; }
+.brp-editor-toolbar button:hover:not(:disabled), .brp-editor-link button:hover:not(:disabled) { background: #EFE7D4; color: #7D1914; }
+.brp-editor-toolbar button:disabled { opacity: .4; cursor: not-allowed; }
+.brp-editor-toolbar button:focus-visible, .brp-editor-link button:focus-visible { outline: 2px solid #7D1914; outline-offset: 2px; }
+.brp-editor-toolbar .brp-editor-preview-toggle { margin-left: auto; border-color: transparent; color: #7D1914; background: transparent; font-weight: 600; }
+/* El editor tiene una sola delimitación; el foco se indica en el contenedor. */
+.brp-editor:focus-within { border-color: #B99D85; }
+.brp-editor-heading-label { font-weight: 600; white-space: nowrap; }
+.brp-editor-toolbar button:nth-child(2) { margin-right: 5px; }
+.brp-editor-toolbar button:nth-child(3) { position: relative; margin-left: 5px; }
+.brp-editor-toolbar button:nth-child(3)::before { content: ""; position: absolute; left: -7px; height: 20px; width: 1px; background: #E6D9CB; }
+:is(.brp-editor-preview, .brp-editor-document) { min-height: 280px; padding: 18px; color: #262525; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+:is(.brp-editor-preview, .brp-editor-document) p { margin: 0 0 14px; }
+:is(.brp-editor-preview, .brp-editor-document) h1, :is(.brp-editor-preview, .brp-editor-document) h2, :is(.brp-editor-preview, .brp-editor-document) h3 { margin: 20px 0 9px; color: #7D1914; font-weight: 700; line-height: 1.35; }
+:is(.brp-editor-preview, .brp-editor-document) h1 { font-size: 21px; } :is(.brp-editor-preview, .brp-editor-document) h2 { font-size: 18px; } :is(.brp-editor-preview, .brp-editor-document) h3 { font-size: 16px; }
+:is(.brp-editor-preview, .brp-editor-document) ul, :is(.brp-editor-preview, .brp-editor-document) ol { padding-left: 24px; margin: 10px 0 16px; } :is(.brp-editor-preview, .brp-editor-document) li { margin: 5px 0; }
+:is(.brp-editor-preview, .brp-editor-document) blockquote { margin: 14px 0; padding: 10px 14px; background: #F3EDE0; border-left: 3px solid #7D1914; }
+:is(.brp-editor-preview, .brp-editor-document) blockquote p:last-child { margin-bottom: 0; }
+:is(.brp-editor-preview, .brp-editor-document) a { color: #7D1914; text-decoration: underline; }
+.brp-editor-empty { color: #716C65; font-size: 12px; }
+.brp-editor-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid #E9E3D6; }
+.brp-editor-link label, .brp-editor-link span { width: 100%; }
+.brp-editor-link span { color: #a32626; font-size: 12px; }
+.brp-editor-link button { border-color: #E6D9CB; color: #7D1914; }
+
+.brp-editor .brp-editor-document { display:block; min-height:280px; max-height:540px; overflow-y:auto; outline:none !important; border:0 !important; box-shadow:none !important; white-space:pre-wrap; cursor:text; }
+.brp-editor .brp-editor-document:focus { outline:none !important; box-shadow:none !important; }
+.brp-editor-toolbar button[aria-pressed="true"] { background:#EFE7D4; color:#7D1914; border-color:#E6D9CB; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) > :first-child { margin-top:0; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) > :last-child { margin-bottom:0; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) strong { font-weight:700; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) em { font-style:italic; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) ul { list-style:disc; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) ol { list-style:decimal; }
+.brp-editor :is(.brp-editor-document,.brp-editor-preview) li p { margin:0; }
+.brp-editor .brp-editor-document.ProseMirror[contenteditable="false"] { cursor:default; }
+.brp-editor [hidden] { display:none !important; }

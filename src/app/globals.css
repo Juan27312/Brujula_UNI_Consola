@@ -1,15 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --foreground: #000000;
+  /* --- Colores Base --- */
   --colorBase: #7d0e0e;
   --colorBaseHover: #750b0b;
+
+  /* --- Paleta Semántica --- */
+  --br-fondo: #F7F6F3;
+  --br-superficie: #FFFFFF;
+  --br-texto: #1A1815;
+  --br-texto-secundario: #57534E;
+  --br-borde: #E7E4DF;
+
+  --br-rojo: #7d1914;
+  --br-rojo-hover: #66140f;
+  --br-rojo-suave: #F4EBEC;
+
+  /* --- Tipografía (mismas que la app) --- */
+  --font-titulo: var(--font-titulo);   /* Plus Jakarta Sans */
+  --font-cuerpo: var(--font-cuerpo);   /* Inter */
 }
 
-
-
-
 body {
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--br-fondo);
+  color: var(--br-texto);
+  font-family: var(--font-cuerpo);
 }

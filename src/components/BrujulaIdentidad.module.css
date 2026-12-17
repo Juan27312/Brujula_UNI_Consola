@@ -1,0 +1,114 @@
+
+/* Identidad oficial de todo el ecosistema Brújula UNI */
+
+.identidad {
+  /* ==================================================
+     COLORES INSTITUCIONALES
+     ================================================== */
+
+  --br-rojo: #7d1914;
+  --br-crema: #efe7d4;
+  --br-dorado: #e8d9aa;
+
+  /* ==================================================
+     SUPERFICIES Y COLORES DE INTERFAZ
+     ================================================== */
+
+  --br-fondo: #f7f4ec;
+  --br-superficie: #ffffff;
+  --br-superficie-elevada: #efe7d4;
+  --br-texto: #262525;
+  --br-secundario: #716c65;
+  --br-borde: #e9e3d6;
+  --br-destacado: #f3ede0;
+  --br-icono-fondo: #f2ece2;
+  --br-borde-destacado: #e6d9cb;
+
+  --br-titulo: #252b34;
+  --br-texto-secundario: #697483;
+  --br-texto-institucional: #7d0e0e;
+
+  /* ==================================================
+     SUPERFICIES INSTITUCIONALES DESTACADAS
+     Granate institucional sofisticado
+     ================================================== */
+
+  --br-granate-matizado: #70221e;
+  --br-granate-profundo: #481d1b;
+
+  --br-texto-sobre-institucional: #f7f4ec;
+  --br-secundario-sobre-institucional: #dcc8b5;
+  --br-acento-sobre-institucional: var(--br-dorado);
+  --br-borde-sobre-institucional: #89504a;
+
+  /* ==================================================
+     ESTADOS DE CARGA INSTITUCIONALES
+     Skeleton y shimmer
+     ================================================== */
+
+  --br-skeleton-fondo: var(--br-fondo);
+  --br-skeleton-institucional: var(--br-borde);
+  --br-shimmer-institucional: var(--br-fondo);
+
+  /* ==================================================
+     SISTEMA TIPOGRÁFICO
+     ================================================== */
+
+  --br-font-titulo:
+    var(--br-jakarta), Arial, sans-serif;
+  --br-font-cuerpo:
+    var(--br-inter), Arial, sans-serif;
+
+  font-family: var(--br-font-cuerpo);
+  color: var(--br-titulo);
+}
+
+/* ==================================================
+   MODO OSCURO
+   ================================================== */
+
+.oscuro {
+  --br-fondo: #191716;
+  --br-superficie: #282422;
+  --br-superficie-elevada: #342d25;
+  --br-texto: #f3eee5;
+  --br-secundario: #b9b2a9;
+  --br-borde: #403a37;
+  --br-acento: #d98a80;
+  --br-destacado: #942c27;
+  --br-borde-destacado: #594039;
+
+  --br-titulo: #f3eee5;
+  --br-texto-secundario: #b9b2a9;
+  --br-texto-institucional: #d98a80;
+
+  --br-skeleton-fondo: #191716;
+  --br-skeleton-institucional: #342d25;
+  --br-shimmer-institucional: #403a37;
+}
+
+/* ==================================================
+   ESTILOS TIPOGRÁFICOS REUTILIZABLES
+   ================================================== */
+
+.titulo {
+  font-family: var(--br-font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+
+.cuerpo {
+  font-family: var(--br-font-cuerpo);
+  font-weight: 400;
+}
+
+.boton {
+  font-family: var(--br-font-cuerpo);
+  font-weight: 600;
+}
+
+.etiqueta {
+  font-family: var(--br-font-cuerpo);
+  font-weight: 600;
+  letter-spacing: 0.35px;
+}

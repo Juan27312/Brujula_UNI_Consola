@@ -1,0 +1,784 @@
+/* =====================================================
+   BRÚJULA UNI — NUEVA PUBLICACIÓN
+   Diseño compacto, institucional y adaptable
+   ===================================================== */
+
+.brp-page {
+  --brp-primary: #7d0e0e;
+  --brp-primary-hover: #650b0b;
+  --brp-ink: #202938;
+  --brp-muted: #788398;
+  --brp-border: #e5e5e7;
+  --brp-surface: #ffffff;
+  --brp-soft: #faf8f7;
+
+  width: 100%;
+  min-width: 0;
+  padding: 26px 32px 42px;
+  color: var(--brp-ink);
+}
+
+.brp-page *,
+.brp-page *::before,
+.brp-page *::after {
+  box-sizing: border-box;
+}
+
+.brp-shell {
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+/* Navegación y encabezado */
+
+.brp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.brp-back:hover {
+  color: var(--brp-primary);
+}
+
+.brp-header {
+  margin-bottom: 22px;
+}
+
+.brp-header h1 {
+  margin: 0;
+  color: var(--brp-ink);
+  font-size: clamp(24px, 2.4vw, 29px);
+  font-weight: 720;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.brp-header p {
+  margin: 6px 0 0;
+  color: var(--brp-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Contenedor principal */
+
+.brp-form {
+  overflow: hidden;
+  border: 1px solid #e8e5e2;
+  border-radius: 16px;
+  background: var(--brp-surface);
+  box-shadow:
+    0 3px 10px rgba(20, 27, 40, 0.018),
+    0 14px 35px rgba(20, 27, 40, 0.025);
+  animation: brp-enter 260ms ease both;
+}
+
+.brp-block {
+  padding: 25px 30px 22px;
+}
+
+.brp-block-separated {
+  border-top: 1px solid #ececef;
+}
+
+.brp-block-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brp-block-heading h2 {
+  margin: 0;
+  color: #202938;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.brp-block-heading span {
+  color: #949bab;
+  font-size: 12px;
+}
+
+/* Campos */
+
+.brp-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 20px;
+}
+
+.brp-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.brp-field {
+  min-width: 0;
+}
+
+.brp-field label:not(.brp-upload) {
+  display: block;
+  margin-bottom: 8px;
+  color: #344054;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.brp-required {
+  color: var(--brp-primary);
+}
+
+.brp-optional {
+  margin-left: 7px;
+  color: #98a2b3;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.brp-full {
+  grid-column: 1 / -1;
+}
+
+.brp-field input:not([type="file"]),
+.brp-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dfe2e7;
+  border-radius: 9px;
+  background: white;
+  color: #263142;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  transition:
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    background-color 170ms ease;
+}
+
+.brp-field input:not([type="file"]) {
+  height: 43px;
+  padding: 0 13px;
+}
+
+.brp-field textarea {
+  min-height: 114px;
+  padding: 13px;
+  resize: vertical;
+}
+
+.brp-field input::placeholder,
+.brp-field textarea::placeholder {
+  color: #a2acba;
+}
+
+.brp-field input:focus,
+.brp-field textarea:focus {
+  border-color: #a85a5a;
+  box-shadow: 0 0 0 3px rgba(125, 14, 14, 0.065);
+}
+
+.brp-field input:hover:not(:focus),
+.brp-field textarea:hover:not(:focus) {
+  border-color: #c5cbd4;
+}
+
+/* Carga de archivos */
+
+.brp-upload,
+.brp-uploaded-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px dashed #d6d0cf;
+  border-radius: 9px;
+  background: #fcfbfa;
+  color: #536176;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 170ms ease,
+    background-color 170ms ease,
+    color 170ms ease;
+}
+
+.brp-upload svg {
+  flex-shrink: 0;
+  color: var(--brp-primary);
+}
+
+.brp-upload:hover {
+  border-color: #ad8080;
+  background: #fbf5f4;
+  color: var(--brp-primary);
+}
+
+.brp-upload:focus-within {
+  outline: 2px solid rgba(125, 14, 14, 0.3);
+  outline-offset: 2px;
+}
+
+.brp-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.brp-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.brp-uploaded-image {
+  position: relative;
+  height: 90px;
+  overflow: hidden;
+  border: 1px solid var(--brp-border);
+  border-radius: 9px;
+}
+
+.brp-uploaded-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brp-uploaded-image button,
+.brp-uploaded-file button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: white;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.brp-uploaded-image button {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+}
+
+.brp-uploaded-file {
+  justify-content: space-between;
+  border-style: solid;
+  background: #fff;
+}
+
+.brp-uploaded-file a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--brp-primary);
+  text-decoration: none;
+}
+
+.brp-uploaded-file a:hover {
+  text-decoration: underline;
+}
+
+.brp-uploaded-file button:hover,
+.brp-uploaded-image button:hover {
+  color: #b42318;
+}
+
+.brp-uploaded-file button:disabled,
+.brp-uploaded-image button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Enlaces con icono */
+
+.brp-input-icon {
+  position: relative;
+}
+
+.brp-input-icon > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  z-index: 1;
+  color: #8d98a9;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.brp-field .brp-input-icon input {
+  padding-left: 36px;
+}
+
+/* Destinatarios:
+   una sola línea cuando ya están definidos */
+
+.brp-audience {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 30px;
+  padding: 17px 0;
+  border-top: 1px solid #ececef;
+}
+
+.brp-audience-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brp-audience-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #f7eeee;
+  color: var(--brp-primary);
+}
+
+.brp-audience-label h2 {
+  margin: 0;
+  color: #263142;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brp-audience-label p {
+  margin: 3px 0 0;
+  color: #929bab;
+  font-size: 11px;
+}
+
+.brp-audience-selected {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e7d6d6;
+  border-radius: 9px;
+  background: #fcf7f7;
+  color: var(--brp-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.brp-audience-selected svg {
+  flex-shrink: 0;
+}
+
+.brp-audience-multiple {
+  position: relative;
+  width: min(100%, 290px);
+}
+
+.brp-audience-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 41px;
+  padding: 9px 12px;
+  border: 1px solid #dfe2e7;
+  border-radius: 9px;
+  background: white;
+  color: #344054;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.brp-audience-toggle:hover,
+.brp-audience-toggle:focus-visible {
+  border-color: #ad8080;
+  box-shadow: 0 0 0 3px rgba(125, 14, 14, 0.055);
+}
+
+.brp-audience-toggle svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.brp-rotated {
+  transform: rotate(180deg);
+}
+
+.brp-audience-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 20;
+  width: min(340px, 85vw);
+  padding: 10px;
+  border: 1px solid #e7e4e2;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(20, 27, 40, 0.12);
+  animation: brp-dropdown 170ms ease both;
+}
+
+.brp-audience-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 6px 10px;
+  border-bottom: 1px solid #f0eeee;
+}
+
+.brp-audience-tools button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--brp-primary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brp-audience-list {
+  display: grid;
+  gap: 3px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+
+.brp-audience-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 8px;
+  border-radius: 7px;
+  color: #344054;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.brp-audience-list label:hover {
+  background: #faf5f5;
+}
+
+.brp-audience-list input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--brp-primary);
+}
+
+/* Barra final */
+
+.brp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  padding: 17px 30px;
+  border-top: 1px solid #eeeceb;
+  background: #fcfbfa;
+}
+
+.brp-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 105px;
+  height: 41px;
+  padding: 0 21px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    transform 170ms ease;
+}
+
+.brp-btn-cancel {
+  border: 1px solid #dfe2e7;
+  background: white;
+  color: #475467;
+}
+
+.brp-btn-cancel:hover {
+  border-color: #bcc3cd;
+  background: #f8fafc;
+}
+
+.brp-btn-publish {
+  border: 1px solid var(--brp-primary);
+  background: var(--brp-primary);
+  color: white;
+}
+
+.brp-btn-publish:hover:not(:disabled) {
+  background: var(--brp-primary-hover);
+  box-shadow: 0 4px 12px rgba(125, 14, 14, 0.15);
+  transform: translateY(-1px);
+}
+
+.brp-footer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Estados */
+
+.brp-alert {
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border: 1px solid #f1b7b7;
+  border-radius: 9px;
+  background: #fff6f6;
+  color: #aa2424;
+  font-size: 13px;
+}
+
+.brp-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  border: 1px solid #e8e5e2;
+  border-radius: 15px;
+  background: white;
+  color: #667085;
+  font-size: 13px;
+}
+
+.brp-spin {
+  animation: brp-spin 850ms linear infinite;
+}
+
+/* Animaciones discretas */
+
+@keyframes brp-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brp-dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Adaptabilidad */
+
+@media (max-width: 1050px) {
+  .brp-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .brp-page {
+    padding: 20px 16px 32px;
+  }
+
+  .brp-header {
+    margin-bottom: 18px;
+  }
+
+  .brp-block {
+    padding: 20px;
+  }
+
+  .brp-content-grid,
+  .brp-resources-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .brp-block-heading {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .brp-audience {
+    align-items: stretch;
+    flex-direction: column;
+    margin: 0 20px;
+  }
+
+  .brp-audience-multiple,
+  .brp-audience-selected {
+    width: 100%;
+  }
+
+  .brp-footer {
+    padding: 15px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brp-page *,
+  .brp-page *::before,
+  .brp-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =====================================================
+   BRÚJULA UNI — RECURSOS MULTIMEDIA
+   Galería, videos y enlaces múltiples
+   ===================================================== */
+
+.brp-resources-grid .brp-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Botones para agregar recursos */
+
+.brp-resources-grid .brp-btn-cancel:not([aria-label]) {
+  min-height: 34px;
+  padding: 7px 13px;
+  margin-top: 10px;
+  border: 1px solid #E6D9CB;
+  border-radius: 8px;
+  background: #F7F4EC;
+  color: #7D1914;
+}
+
+.brp-resources-grid .brp-btn-cancel:not([aria-label]):hover:not(:disabled) {
+  background: #EFE7D4;
+  border-color: #7D1914;
+}
+
+/* Botones para eliminar recursos */
+
+.brp-resources-grid .brp-btn-cancel[aria-label] {
+  flex-shrink: 0;
+  width: 40px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid #E9E3D6;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #716C65;
+}
+
+.brp-resources-grid .brp-btn-cancel[aria-label]:hover:not(:disabled) {
+  color: #7D1914;
+  background: #FBF2F1;
+  border-color: #D8B6B3;
+}
+
+/* Separación entre enlaces y videos */
+
+.brp-resources-grid .brp-full > div:has(> .brp-input-icon) {
+  margin-bottom: 8px;
+}
+
+.brp-resources-grid .brp-full > div:has(> .brp-input-icon):last-of-type {
+  margin-bottom: 0;
+}
+
+/* Galería de imágenes */
+
+.brp-resources-grid .brp-full .brp-uploaded-image {
+  height: 110px;
+  border: 1px solid #E9E3D6;
+  border-radius: 10px;
+  background: #F7F4EC;
+}
+
+.brp-resources-grid .brp-full > div:has(.brp-uploaded-image) {
+  margin-bottom: 12px;
+}
+
+.brp-resources-grid .brp-full .brp-upload {
+  min-height: 48px;
+  background: #FCFBF8;
+  border-color: #D9CEBB;
+}
+
+.brp-resources-grid .brp-full .brp-upload:hover {
+  background: #F3EDE0;
+  border-color: #7D1914;
+}
+
+/* Accesibilidad */
+
+.brp-resources-grid .brp-btn-cancel:focus-visible {
+  outline: 2px solid #7D1914;
+  outline-offset: 3px;
+}
+
+.brp-resources-grid .brp-btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

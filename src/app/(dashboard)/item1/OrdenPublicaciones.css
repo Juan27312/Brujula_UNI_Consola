@@ -1,0 +1,75 @@
+/* Brújula UNI — orden editorial de tarjetas. No modifica Item1.css. */
+.bpl-sort-row {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.bpl-sort-row-active .bpl-card {
+  margin-left: 44px;
+}
+
+.bpl-sort-handle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 62px;
+  transform: translateY(-50%);
+  border: 1px solid #e9e5e0;
+  border-radius: 9px;
+  background: #fff;
+  color: #8d8890;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.bpl-sort-handle:hover,
+.bpl-sort-handle:focus-visible {
+  border-color: #c9a3a3;
+  background: #faf1ef;
+  color: #7d0e0e;
+}
+
+.bpl-sort-handle:active { cursor: grabbing; }
+
+.bpl-sort-row-dragging .bpl-card {
+  border-color: #b57b7b;
+  box-shadow: 0 16px 38px rgba(44, 30, 30, 0.15);
+  animation: none;
+}
+
+.bpl-sort-row-dragging .bpl-sort-handle {
+  border-color: #7d0e0e;
+  color: #7d0e0e;
+  cursor: grabbing;
+}
+
+.bpl-sort-help {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: #6c6670;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bpl-sort-help svg { flex: 0 0 auto; color: #7d0e0e; }
+
+@media (max-width: 540px) {
+  .bpl-sort-row-active .bpl-card { margin-left: 37px; }
+  .bpl-sort-handle { width: 30px; height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpl-sort-row { transition: none !important; }
+  .bpl-sort-handle { transition: none !important; }
+}

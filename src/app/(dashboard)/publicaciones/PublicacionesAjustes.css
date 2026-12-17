@@ -1,0 +1,96 @@
+/* Tipografía oficial de Brújula UNI */
+
+.bp-page,
+.bp-dialog,
+.bp-confirm {
+  font-family: var(--br-font-cuerpo, inherit);
+}
+
+.bp-page h1,
+.bp-page h2,
+.bp-page h3,
+.bp-page h4,
+.bp-dialog h2,
+.bp-dialog h3,
+.bp-confirm h2 {
+  font-family: var(--br-font-titulo, inherit);
+}
+
+.bp-page button,
+.bp-page input,
+.bp-dialog button,
+.bp-dialog input {
+  font-family: var(--br-font-cuerpo, inherit);
+}
+
+/* Buscadores: un solo borde exterior */
+
+.bp-page .bp-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d8d1c7;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.bp-page .bp-search:focus-within {
+  border-color: #a8776f;
+  box-shadow: 0 0 0 3px rgba(125, 25, 20, 0.1);
+}
+
+.bp-page .bp-search > input,
+.bp-page .bp-search > input:focus,
+.bp-page .bp-search > input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 10px 0;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+  color: #262525;
+}
+
+.bp-page .bp-search > svg {
+  flex-shrink: 0;
+  color: #716c65;
+}
+
+/* Acceso a la administración de menús */
+
+.bp-actions .bp-manage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #e3d9cb;
+  border-radius: 8px;
+  background: #fbf9f5;
+  color: #7d1914;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bp-actions .bp-manage:hover {
+  background: #f3ede0;
+}
+
+@media (max-width: 1100px) {
+  .bp-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

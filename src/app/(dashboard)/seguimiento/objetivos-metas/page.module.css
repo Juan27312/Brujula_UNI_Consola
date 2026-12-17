@@ -1,0 +1,123 @@
+/* OBJETIVOS Y METAS — complemento de Contenido.module.css */
+.tituloLimitado { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.periodo { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 6px; color: var(--br-secundario); font-size: 11px; font-weight: 400; line-height: 1.4; }
+.periodo svg { flex-shrink: 0; }
+.referenciaObjetivo { margin: 8px 0 12px; }
+.filaEncabezado { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.botonObjetivo { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 5px 9px; border: 1px solid var(--br-borde); border-radius: 6px; background: var(--br-destacado); color: var(--br-texto-institucional); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.botonObjetivo:hover { background: var(--br-superficie-elevada); }
+.objetivoCompleto { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--br-borde); border-radius: 7px; background: var(--br-destacado); color: var(--br-texto); }
+.objetivoCompleto p { margin: 0; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.objetivoCompleto p + p { margin-top: 8px; }
+.objetivoCompleto small { display: block; margin-top: 9px; color: var(--br-secundario); font-size: 11px; }
+/* Indicador horizontal */
+.indicadorAvance { position: relative; width: 280px; max-width: 100%; margin-left: auto; }
+.botonAvance, .avanceEstatico { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 4px 0; border: 0; background: transparent; color: var(--br-texto); font: inherit; text-align: left; }
+.botonAvance { cursor: pointer; border-radius: 4px; }
+.lineaAvance { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; }
+.lineaAvance > span { flex: 1; white-space: nowrap; }
+.lineaAvance strong { color: var(--br-texto-institucional); font-family: var(--br-font-titulo); font-size: 22px; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lineaAvance svg { color: var(--br-texto-institucional); flex-shrink: 0; }
+.barraAvance { display: block; height: 6px; width: 100%; border-radius: 999px; background: var(--br-borde-destacado); overflow: hidden; }
+.barraAvance > span { display: block; height: 100%; border-radius: inherit; background: var(--br-texto-institucional); transition: width 240ms ease; }
+/* Historial flotante: fuera del flujo del encabezado */
+.historialFlotante { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: 300px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 9px; border: 1px solid var(--br-borde); border-radius: 9px; background: var(--br-superficie); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.cabeceraHistorial { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px 12px; border-bottom: 1px solid var(--br-borde); color: var(--br-texto); font-size: 14px; }
+.cabeceraHistorial > span { color: var(--br-secundario); font-size: 12px; white-space: nowrap; }
+.listaHistorial { display: flex; flex-direction: column; gap: 4px; max-height: 260px; margin-top: 8px; overflow-y: auto; }
+.registroHistorial { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 55px; padding: 9px; border: 0; border-radius: 6px; background: var(--br-superficie); color: var(--br-texto); font: inherit; text-align: left; cursor: pointer; }
+.registroHistorial:hover, .registroElegido { background: var(--br-destacado); }
+.registroHistorial > span:first-child { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.registroHistorial strong { font-size: 13px; font-weight: 600; }
+.registroHistorial small { color: var(--br-secundario); font-size: 12px; }
+.registroHistorial b { flex-shrink: 0; color: var(--br-texto-institucional); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.marcaRegistro { display: flex; flex: 0 0 16px; color: var(--br-texto-institucional); }
+/* Fecha y contexto del avance seleccionado */
+.fechaAvance { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 4px; color: var(--br-secundario); font-size: 11px; line-height: 1.4; text-align: right; }
+.fechaAvance svg { flex-shrink: 0; }
+.tipoRegistro { margin-top: 3px; color: var(--br-secundario); font-size: 11px; text-align: right; }
+.sinAvances { margin-left: auto; color: var(--br-secundario); font-size: 12px; }
+.encabezadoMeta h3 { font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.objetivoCompleto .tituloObjetivo { font-weight: 500; }
+.objetivoCompleto .datosObjetivo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.datosObjetivo > span { display: inline-flex; align-items: center; gap: 5px; }
+.botonObjetivo:focus-visible, .botonAvance:focus-visible, .registroHistorial:focus-visible { outline: 2px solid var(--br-texto-institucional); outline-offset: 2px; }
+@media (max-width: 600px) { .indicadorAvance { width: min(280px, 100%); } .historialFlotante { width: min(300px, calc(100vw - 32px)); } .fechaAvance { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .barraAvance > span { transition: none; } }
+
+/* Descripción del avance — registro del estudiante */
+.botonDescripcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--br-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tituloDescripcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.iconoDescripcion {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--br-icono-fondo);
+  color: var(--br-texto-institucional);
+}
+.botonDescripcion > svg { flex-shrink: 0; color: var(--br-secundario); }
+.botonDescripcion:focus-visible {
+  outline: 2px solid var(--br-texto-institucional);
+  outline-offset: 3px;
+}
+.registroEstudiante {
+  margin-top: 12px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--br-fondo);
+  color: var(--br-texto);
+}
+.autorRegistro { display: flex; align-items: center; gap: 12px; }
+.avatarEstudiante {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--br-superficie-elevada);
+  color: var(--br-texto-institucional);
+  font-size: 15px;
+  font-weight: 600;
+}
+.avatarEstudiante img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.datosAutor { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.datosAutor strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.datosAutor span { color: var(--br-secundario); font-size: 12px; line-height: 1.4; }
+.registroEstudiante .textoRegistro {
+  margin: 14px 0 0;
+  color: var(--br-texto);
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .registroEstudiante { padding: 14px; }
+  .tituloDescripcion { font-size: 13px; }
+}

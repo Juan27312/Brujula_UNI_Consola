@@ -1,0 +1,208 @@
+
+/* ==========================================
+   BRÚJULA UNI
+   NAVEGACIÓN DE INICIO
+   ========================================== */
+
+.brj-inicio-nav {
+  position: relative;
+  min-width: 0;
+}
+
+/* Encabezado de Inicio */
+
+.brj-inicio-nav-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.brj-inicio-nav-row .brj-inicio-nav-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 32px;
+}
+
+/* Control desplegable */
+
+.brj-inicio-nav-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 31px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.brj-inicio-nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.brj-inicio-nav-toggle svg {
+  transition: transform 170ms ease;
+}
+
+.brj-inicio-nav-toggle svg.is-open {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   SUBMENÚS - SIDEBAR EXPANDIDO
+   ========================================== */
+
+.brj-inicio-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+  margin: 4px 10px 12px 46px;
+  padding-left: 12px;
+
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.brj-inicio-nav-sub,
+.brj-inicio-nav-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+
+  border-radius: 7px;
+
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.brj-inicio-nav-sub span {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.brj-inicio-nav-sub svg {
+  flex: 0 0 auto;
+  opacity: 0.65;
+}
+
+.brj-inicio-nav-sub:hover,
+.brj-inicio-nav-empty:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.brj-inicio-nav-sub.is-active {
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 750;
+}
+
+.brj-inicio-nav-message {
+  display: block;
+  padding: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ==========================================
+   SIDEBAR CONTRAÍDO
+   ========================================== */
+
+/*
+   Cuando el Sidebar está contraído:
+   - Solo permanece visible el icono Inicio.
+   - Los nombres de los submenús se ocultan.
+   - La navegación se conserva.
+   - Al expandir, reaparece la lista.
+*/
+
+.brj-is-compact
+.brj-inicio-nav-row
+.brj-inicio-nav-main {
+  margin-right: 0;
+  min-width: 0;
+}
+
+/* Ocultar completamente los submenús */
+
+.brj-is-compact .brj-inicio-nav-list {
+  display: none;
+}
+
+/* Ocultar la flecha desplegable */
+
+.brj-is-compact .brj-inicio-nav-toggle {
+  display: none;
+}
+
+/* Mantener Inicio alineado con los demás iconos */
+
+.brj-is-compact .brj-inicio-nav {
+  width: 100%;
+}
+
+.brj-is-compact .brj-inicio-nav-row {
+  width: 100%;
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+.brj-inicio-nav-toggle:focus-visible,
+.brj-inicio-nav-sub:focus-visible,
+.brj-inicio-nav-empty:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS
+   ========================================== */
+
+@media (max-width: 800px) {
+  .brj-inicio-nav-list {
+    margin-left: 43px;
+    margin-right: 9px;
+  }
+}
+
+/* ==========================================
+   MOVIMIENTO REDUCIDO
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .brj-inicio-nav-toggle svg,
+  .brj-inicio-nav-sub,
+  .brj-inicio-nav-empty {
+    transition: none;
+  }
+}

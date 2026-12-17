@@ -1,0 +1,96 @@
+/* Brújula UNI — la tarjeta solo se mueve desde los seis puntos. */
+.bpl-sort-row { position: relative; min-width: 0; }
+.bpl-sort-row .bpl-card { animation: none; }
+.bpl-sort-row-dragging { opacity: .3; }
+.bpl-sort-row-dragging .bpl-card { border: 1px dashed #a77c78; background: #faf7f4; box-shadow: none; }
+.bpl-sort-overlay { pointer-events: none; cursor: grabbing; transform: rotate(-.25deg); }
+.bpl-sort-overlay .bpl-card { animation: none !important; border: 1px solid #ad8580; background: white; box-shadow: 0 22px 60px rgba(40,24,24,.22); }
+.bpl-sort-overlay .bpl-card-actions { pointer-events: none; }
+
+/* Misma estructura: portada | texto y acciones | columna de arrastre. */
+.bpl-sort-row .bpl-card-main,
+.bpl-sort-overlay .bpl-card-main {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 44px;
+  gap: 20px;
+  align-items: stretch;
+  padding: 19px;
+}
+.bpl-sort-row .bpl-cover,
+.bpl-sort-overlay .bpl-cover { width: 170px; min-width: 0; height: 150px; }
+.bpl-sort-row .bpl-card-content,
+.bpl-sort-overlay .bpl-card-content { min-width: 0; min-height: 150px; }
+
+/* El subtítulo no modifica la altura de las tarjetas al tener más texto. */
+.bpl-sort-row .bpl-subtitle,
+.bpl-sort-overlay .bpl-subtitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+
+/* Los botones conservan alineación derecha, hasta el final de la zona de texto. */
+.bpl-sort-row .bpl-card-bottom,
+.bpl-sort-overlay .bpl-card-bottom { width: 100%; min-width: 0; }
+.bpl-sort-row .bpl-card-actions,
+.bpl-sort-overlay .bpl-card-actions { justify-content: flex-end; margin-left: auto; }
+
+/* Los seis puntos son el único activador, al extremo derecho. */
+.bpl-card-drag-column {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  border-left: 1px solid #eee7e3;
+  padding-left: 7px;
+}
+.bpl-card-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #faf7f5;
+  color: #918681;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.bpl-card-drag-handle:hover:not(:disabled) { background: #f3e8e4; color: #7d1914; }
+.bpl-card-drag-handle:active:not(:disabled) { cursor: grabbing; }
+.bpl-card-drag-handle:focus-visible { outline: 2px solid #7d1914; outline-offset: 2px; }
+.bpl-card-drag-handle:disabled { opacity: .45; cursor: not-allowed; }
+.bpl-card-drag-decorative { cursor: grabbing; }
+.bpl-sort-help { margin: 0 0 14px; color: #716c65; font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 800px) {
+  .bpl-sort-row .bpl-card-main,
+  .bpl-sort-overlay .bpl-card-main { grid-template-columns: 120px minmax(0,1fr) 38px; gap: 14px; padding: 15px; }
+  .bpl-sort-row .bpl-cover,
+  .bpl-sort-overlay .bpl-cover { width: 120px; height: 125px; }
+}
+@media (max-width: 540px) {
+  .bpl-sort-row .bpl-card-main,
+  .bpl-sort-overlay .bpl-card-main { grid-template-columns: minmax(0,1fr) 38px; gap: 12px; }
+  .bpl-sort-row .bpl-cover,
+  .bpl-sort-overlay .bpl-cover { grid-column: 1; width: 100%; height: 160px; }
+  .bpl-sort-row .bpl-card-content,
+  .bpl-sort-overlay .bpl-card-content { grid-column: 1; min-height: 0; }
+  .bpl-sort-row .bpl-card-drag-column,
+  .bpl-sort-overlay .bpl-card-drag-column { grid-column: 2; grid-row: 1 / span 2; }
+  .bpl-sort-row .bpl-card-actions,
+  .bpl-sort-overlay .bpl-card-actions { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bpl-sort-row, .bpl-sort-overlay, .bpl-card-drag-handle { transition: none !important; }
+  .bpl-sort-overlay { transform: none; }
+}

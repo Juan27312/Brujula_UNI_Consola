@@ -1,0 +1,52 @@
+/* Visor PDF de Brújula UNI: controles familiares de navegador. */
+.overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.68)}
+.dialog{display:flex;flex-direction:column;width:min(100%,1260px);height:94dvh;min-height:0;overflow:hidden;border-radius:8px;background:#303030;color:#f5f5f5;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+.toolbar{position:relative;z-index:4;display:flex;flex:0 0 auto;align-items:center;gap:12px;min-height:54px;padding:6px 14px;background:#383838;border-bottom:1px solid #4b4b4b}
+.fileInfo{display:flex;flex:1 1 225px;align-items:center;min-width:0;gap:11px;color:#ededed}
+.fileName{margin:0;min-width:0;overflow:hidden;color:#fff;font-size:13px;font-weight:500;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.controls,.actions,.controlGroup{display:flex;align-items:center}
+.controls{flex:0 0 auto;gap:7px}.actions{flex:0 0 auto;gap:2px}.controlGroup{gap:1px}
+.iconButton,.actionButton,.closeButton{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;border:0;border-radius:4px;background:transparent;color:#f2f2f2;cursor:pointer;transition:background .14s ease}
+.iconButton:hover:not(:disabled),.actionButton:hover:not(:disabled),.closeButton:hover:not(:disabled){background:#505050}
+.iconButton:focus-visible,.actionButton:focus-visible,.closeButton:focus-visible,.pageInput:focus-visible,.viewport:focus-visible,.thumbnailButton:focus-visible,.sideTab:focus-visible,.sideTabActive:focus-visible{outline:2px solid #8ab4f8;outline-offset:-2px}
+.iconButton:disabled,.actionButton:disabled{opacity:.38;cursor:not-allowed}
+.pageControl{display:flex;align-items:center;gap:5px;margin:0 6px 0 0;white-space:nowrap}
+.pageInput{width:36px;min-height:27px;border:1px solid transparent;border-radius:2px;background:#242424;color:#fff;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.pageInput::-webkit-inner-spin-button,.pageInput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pageCounter,.zoomValue{color:#fafafa;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zoomValue{min-width:42px;text-align:center}.actionButton{gap:7px;padding:0 8px;font-size:12px;white-space:nowrap}
+.actionDivider{width:1px;height:22px;margin:0 4px;background:#666}.closeButton{flex:0 0 36px;width:36px;height:36px}
+.menuContainer{position:relative}.dropdown{position:absolute;right:0;top:calc(100% + 7px);z-index:10;width:235px;padding:6px;background:#3e3e3e;border:1px solid #636363;border-radius:5px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.dropdown button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 9px;border:0;border-radius:3px;background:transparent;text-align:left;color:#fff;font-size:12px;cursor:pointer}
+.dropdown button:hover,.dropdown button:focus-visible{background:#555}.dropdown button svg:last-child:not(:first-child){margin-left:auto}
+.reader{position:relative;display:flex;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden}
+.sidebar{flex:0 0 220px;width:220px;overflow-y:auto;overflow-x:hidden;background:#303030;border-right:1px solid #505050;scrollbar-color:#737373 #303030;scrollbar-width:thin}
+.sideTabs{position:sticky;top:0;z-index:1;display:flex;gap:10px;justify-content:center;padding:7px 8px;background:#303030;border-bottom:1px solid #454545}
+.sideTab,.sideTabActive{display:flex;align-items:center;justify-content:center;width:38px;height:30px;border:0;border-radius:3px;background:transparent;color:#bcbcbc;cursor:pointer}
+.sideTab:hover,.sideTabActive{background:#484848;color:#fff}.sideTabActive{box-shadow:inset 0 -2px #8ab4f8}
+.thumbnails{display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px 9px 28px}
+.thumbnailButton{display:flex;flex-direction:column;align-items:center;gap:7px;width:152px;padding:6px 4px;border:0;border-radius:3px;background:transparent;color:#e8e8e8;cursor:pointer}
+.thumbnailImage{display:block;line-height:0;background:#fff;border:3px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.thumbnailActive .thumbnailImage{border-color:#8ab4f8}.thumbnailButton:hover .thumbnailImage{border-color:#c1c5ca}.thumbnailButton.thumbnailActive:hover .thumbnailImage{border-color:#8ab4f8}
+.thumbnailNumber{font-size:12px;line-height:1.3}.thumbnailPlaceholder{display:block;width:118px;height:158px;background:#e0e0e0}
+.sidebarNotice{margin:16px 10px;color:#ddd;text-align:center;font-size:12px;line-height:1.5}
+.outline{display:flex;flex-direction:column;padding:8px 0}.outline button{min-height:38px;padding:9px 12px;border:0;background:transparent;text-align:left;font-size:12px;color:#eee;cursor:pointer;overflow-wrap:anywhere}.outline button:hover,.outline button:focus-visible{background:#484848}
+.viewport{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:22px 20px 36px;background:#282828;scrollbar-color:#737373 #282828;scrollbar-width:thin}
+.document{display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;min-width:min-content;margin:0 auto}
+.twoPageDocument{display:grid;grid-template-columns:repeat(2,max-content);column-gap:10px;row-gap:16px;align-items:start}
+.pageWrapper{flex:0 0 auto}.pdfPage{overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}.pdfPage canvas{display:block;max-width:none}
+.pagePlaceholder{height:280px;width:min(50vw,400px);background:#eeeeee}
+.notice{display:flex;align-items:center;justify-content:center;gap:12px;max-width:440px;margin:48px auto 0;padding:16px 18px;border-radius:5px;background:#424242;color:#fff;font-size:14px;line-height:1.5;text-align:center}
+.errorNotice{background:#fff1f1;color:#8f2932;justify-content:flex-start;text-align:left}.errorNotice p{margin:0}.spinner{flex:0 0 auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.toolbar{gap:5px;padding:6px 8px}.fileInfo{flex-basis:130px}.actionButton{padding:0 5px}.controls{gap:3px}.sidebar{width:170px;flex-basis:170px}.thumbnailButton{width:145px}}
+@media(max-width:760px){.overlay{padding:6px}.dialog{height:calc(100dvh - 12px);border-radius:6px}.toolbar{flex-wrap:wrap;row-gap:5px}.fileInfo{flex:1 1 calc(100% - 50px)}.controls{flex:1 1 auto;justify-content:flex-start}.actions{margin-left:auto}.actionButton span{display:none}.sidebar{width:140px;flex-basis:140px}.thumbnailButton{width:125px}.viewport{padding:12px 10px 22px}.document{gap:10px}}
+@media(max-width:420px){.overlay{padding:0}.dialog{height:100dvh;border-radius:0}.sidebar{width:112px;flex-basis:112px}.thumbnailButton{width:102px}.thumbnailImage{transform:scale(.78);transform-origin:top center;margin-bottom:-24px}.toolbar{padding:4px 6px}.controls{gap:0}.iconButton{min-width:30px}.viewport{padding:10px 6px 16px}}
+@media(prefers-reduced-motion:reduce){.iconButton,.actionButton,.closeButton{transition:none}.spinner{animation-duration:2.5s}}
+
+/* Estado de apertura: único mensaje centrado, sin panel ni herramientas inactivas. */
+.sidebarPreparando{visibility:hidden;pointer-events:none}
+.loadingLayer{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:#282828;padding:24px}
+.loadingContent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f1f1f1;font-size:14px;font-weight:500;text-align:center}
+.loadingContent .spinner{color:#d4d4d4}
+.loadingLayer .notice{margin:0}

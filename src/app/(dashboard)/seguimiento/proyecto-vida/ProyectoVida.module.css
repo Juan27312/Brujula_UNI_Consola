@@ -1,0 +1,747 @@
+
+/* ==================================================
+   PALETA SEMÁNTICA DEL COMPONENTE
+   ================================================== */
+
+.visionCard,
+.skeleton {
+  --vision-fondo: var(--br-granate-matizado, #70221e);
+
+  --vision-texto: var(--br-texto-sobre-institucional, #f7f4ec);
+
+  --vision-etiqueta: var(--br-acento-sobre-institucional, #e8d9aa);
+
+  --vision-secundario: var(--br-secundario-sobre-institucional, #dcc8b5);
+
+  --vision-borde: var(--br-borde-sobre-institucional, #89504a);
+
+  --vision-skeleton-fondo: var(--br-skeleton-fondo, #f7f4ec);
+
+  --vision-skeleton: var(--br-skeleton-institucional, #e9e3d6);
+
+  --vision-shimmer: var(--br-shimmer-institucional, #f7f4ec);
+
+  --vision-morph-duracion: 650ms;
+  --vision-morph-curva: cubic-bezier(0.65, 0, 0.25, 1);
+
+  --vision-radio: 12px;
+}
+
+/* ==================================================
+   TARJETA DE VISIÓN DE VIDA
+   ================================================== */
+
+.visionCard {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--vision-radio);
+  background: var(--vision-fondo);
+  color: var(--vision-texto);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 7%);
+  animation: aparecer 300ms ease-out both;
+}
+
+/* ==================================================
+   DISTRIBUCIÓN VERTICAL
+
+   Fotografía: 40%.
+   Contenido: 60%.
+   ================================================== */
+
+.vertical {
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* ==================================================
+   DISTRIBUCIÓN HORIZONTAL
+   ================================================== */
+
+.horizontal,
+.sinImagen {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ==================================================
+   CONTENEDOR FOTOGRÁFICO
+
+   El redondeado exterior lo controla la tarjeta.
+   No se redondean las esquinas interiores.
+   ================================================== */
+
+.foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--vision-fondo);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: zoom-in;
+  align-self: start;
+  animation: aparecer 300ms ease-out both;
+}
+
+/* ==================================================
+   INTEGRACIÓN EDITORIAL VERTICAL
+
+   - Proporción base 4:5.
+   - Sin franjas laterales.
+   - Sin difuminado.
+   - Sin esquinas interiores redondeadas.
+   - Recorte centrado cuando sea necesario.
+   ================================================== */
+
+.vertical .foto {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==================================================
+   INTEGRACIÓN PANORÁMICA HORIZONTAL
+
+   - Proporción 21:9.
+   - Fotografía original completa.
+   - Fondo difuminado.
+   ================================================== */
+
+.horizontal .foto {
+  aspect-ratio: 21 / 9;
+}
+
+/* ==================================================
+   CAPA DE FONDO DIFUMINADO
+
+   Exclusiva de imágenes horizontales.
+   Rellena los espacios sobrantes utilizando
+   los colores de la propia fotografía.
+   ================================================== */
+
+.horizontal .fondoDifuminado {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  filter: blur(24px) brightness(0.85);
+  transform: scale(1.15);
+
+  pointer-events: none;
+  user-select: none;
+
+  z-index: 0;
+}
+
+/* ==================================================
+   FOTOGRAFÍA PRINCIPAL
+
+   Reglas comunes a ambas orientaciones.
+   ================================================== */
+
+.visionImg {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-position: center;
+  border-radius: 0;
+
+  z-index: 1;
+}
+
+/* ==================================================
+   FOTOGRAFÍA VERTICAL
+
+   COVER:
+   La fotografía cubre completamente el espacio.
+
+   El navegador conserva sus proporciones y
+   recorta únicamente el excedente.
+   ================================================== */
+
+.vertical .visionImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==================================================
+   FOTOGRAFÍA HORIZONTAL
+
+   CONTAIN:
+   La fotografía se muestra completa, sin recortes.
+
+   Los espacios sobrantes quedan cubiertos
+   por la capa difuminada.
+   ================================================== */
+
+.horizontal .visionImg {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ==================================================
+   ACCIÓN AMPLIAR IMAGEN
+   ================================================== */
+
+.ampliar {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgb(72 29 27 / 88%);
+  color: var(--vision-texto);
+  font: 500 12px var(--font-cuerpo, Inter, sans-serif);
+
+  z-index: 2;
+
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ampliar {
+    opacity: 0.85;
+  }
+
+  .foto:hover .ampliar,
+  .foto:focus-visible .ampliar {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.foto:focus-visible {
+  outline: 3px solid var(--br-dorado, #e8d9aa);
+  outline-offset: -4px;
+}
+
+/* ==================================================
+   CONTENIDO
+   ================================================== */
+
+.visionContent {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.visionEtiqueta {
+  margin: 0 0 16px;
+  font: 600 11px var(--font-cuerpo, Inter, sans-serif);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--vision-etiqueta);
+}
+
+.visionText {
+  margin: 0 0 24px;
+  max-width: 76ch;
+  font-family: var(--font-titulo, "Plus Jakarta Sans", sans-serif);
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visionDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vision-secundario);
+  font: 400 13px var(--font-cuerpo, Inter, sans-serif);
+}
+
+.visionDate svg {
+  flex-shrink: 0;
+}
+
+/* ==================================================
+   VISIÓN SIN FOTOGRAFÍA
+   ================================================== */
+
+.sinImagen {
+  background: #f7f4ec;
+  color: #262525;
+  border: 1px solid #e9e3d6;
+  box-sizing: border-box;
+}
+
+.sinImagen .visionEtiqueta {
+  color: var(--br-rojo, #7d1914);
+}
+
+.sinImagen .visionDate {
+  color: #716c65;
+}
+
+/* ==================================================
+   ESTADOS DE IMAGEN
+   ================================================== */
+
+.estadoImagen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e9e3d6;
+  color: #57534e;
+  font: 400 13px var(--font-cuerpo, Inter, sans-serif);
+}
+
+.reintentar {
+  background: transparent;
+  border: 1px solid var(--br-rojo, #7d1914);
+  color: var(--br-rojo, #7d1914);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ==================================================
+   VISOR DE IMAGEN
+   ================================================== */
+
+.visor {
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #181614;
+  color: #fff;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+}
+
+.visor::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+
+.visorInterior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visorCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.visorCabecera h2 {
+  margin: 0;
+  font: 500 14px var(--font-cuerpo, Inter, sans-serif);
+}
+
+.cerrar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #383430;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cerrar:focus-visible,
+.reintentar:focus-visible {
+  outline: 2px solid #a87936;
+  outline-offset: 3px;
+}
+
+.visorImagen {
+  display: block;
+  max-width: min(1200px, calc(100vw - 32px));
+  max-height: calc(100dvh - 100px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==================================================
+   ESTADO VACÍO
+   ================================================== */
+
+.vacioContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 250px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--br-superficie, #fff);
+  border: 1px solid var(--br-borde, #e7e4df);
+  border-radius: 12px;
+}
+
+.vacioIcono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f4ebec;
+  color: var(--br-rojo, #7d1914);
+}
+
+.vacioContainer h2 {
+  margin: 0;
+  color: var(--br-texto, #262525);
+  font: 600 17px var(--font-titulo, "Plus Jakarta Sans", sans-serif);
+}
+
+.vacio,
+.cargando {
+  color: var(--br-texto-secundario, #57534e);
+  font: 400 14px var(--font-cuerpo, Inter, sans-serif);
+  margin: 0;
+}
+
+.cargando {
+  padding: 40px;
+  text-align: center;
+}
+
+/* ==================================================
+   ANIMACIÓN DE APARICIÓN
+   ================================================== */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==================================================
+   DISEÑO RESPONSIVO
+   ================================================== */
+
+@media (max-width: 900px) {
+  .vertical {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vertical .foto {
+    max-width: 480px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .visionContent {
+    padding: 22px;
+  }
+
+  .visionText {
+    font-size: 16px;
+  }
+
+  .ampliar span {
+    display: none;
+  }
+}
+
+/* ==================================================
+   MORPHING SKELETON
+
+   Descarga real, transformación y revelación.
+
+   Proporciones sincronizadas con el nuevo
+   formato horizontal 21:9.
+   ================================================== */
+
+.skeleton {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  border-radius: var(--vision-radio);
+  overflow: hidden;
+
+  background-color: var(--vision-skeleton-fondo);
+
+  aspect-ratio: 1 / 0.665;
+  max-height: 718px;
+
+  transition:
+    aspect-ratio var(--vision-morph-duracion) var(--vision-morph-curva),
+    max-height var(--vision-morph-duracion) var(--vision-morph-curva);
+}
+
+.skeletonFoto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64.45%;
+
+  transition:
+    width var(--vision-morph-duracion) var(--vision-morph-curva),
+    height var(--vision-morph-duracion) var(--vision-morph-curva),
+    opacity var(--vision-morph-duracion) ease-in-out;
+}
+
+.skeletonTexto {
+  position: absolute;
+  box-sizing: border-box;
+  top: 64.45%;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 64.45%);
+  padding: clamp(24px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 12px);
+
+  transition:
+    top var(--vision-morph-duracion) var(--vision-morph-curva),
+    left var(--vision-morph-duracion) var(--vision-morph-curva),
+    width var(--vision-morph-duracion) var(--vision-morph-curva),
+    height var(--vision-morph-duracion) var(--vision-morph-curva),
+    opacity var(--vision-morph-duracion) ease-in-out;
+}
+
+.skeletonLinea {
+  display: block;
+  height: clamp(5px, 1vw, 12px);
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.skeletonLinea:first-child,
+.skeletonLinea:last-child {
+  margin-block: 5px;
+}
+
+/* ==================================================
+   SHIMMER INSTITUCIONAL
+
+   Durante la descarga real se utiliza una
+   superficie crema, ligera y discreta.
+   ================================================== */
+
+.shimmer {
+  background: linear-gradient(
+    105deg,
+    var(--vision-skeleton) 20%,
+    var(--vision-shimmer) 45%,
+    var(--vision-skeleton) 70%
+  );
+
+  background-size: 250% 100%;
+  animation: brilloVision 1700ms linear infinite;
+}
+
+@keyframes brilloVision {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ==================================================
+   TRANSICIÓN CROMÁTICA INSTITUCIONAL
+
+   Se inicia cuando la imagen ya está descargada
+   y decodificada.
+
+   Los tonos intermedios pertenecen únicamente
+   a la animación.
+   ================================================== */
+
+.skeletonTransformando {
+  animation: transicionInstitucional var(--vision-morph-duracion) ease-in-out
+    both;
+}
+
+/* Los elementos del skeleton desaparecen
+   progresivamente durante la transformación. */
+
+.skeletonTransformando .skeletonFoto,
+.skeletonTransformando .skeletonTexto {
+  opacity: 0;
+}
+
+/* Cambio progresivo de color sólido.
+   No se utiliza un degradado en la tarjeta. */
+
+@keyframes transicionInstitucional {
+  0% {
+    background-color: var(--vision-skeleton-fondo);
+  }
+
+  25% {
+    background-color: var(--br-crema, #efe7d4);
+  }
+
+  50% {
+    background-color: #c9b2a2;
+  }
+
+  75% {
+    background-color: #a5786c;
+  }
+
+  100% {
+    background-color: var(--vision-fondo);
+  }
+}
+
+/* ==================================================
+   TRANSFORMACIÓN HORIZONTAL A VERTICAL
+
+   Se ejecuta simultáneamente con el cambio
+   cromático cuando corresponde.
+   ================================================== */
+
+.skeletonVertical {
+  aspect-ratio: 2 / 1;
+  max-height: 540px;
+}
+
+.skeletonVertical .skeletonFoto {
+  width: 40%;
+  height: 100%;
+}
+
+.skeletonVertical .skeletonTexto {
+  top: 0;
+  left: 40%;
+  width: 60%;
+  height: 100%;
+}
+
+/* ==================================================
+   REVELACIÓN DEL CONTENIDO
+
+   El fondo granate permanece visible.
+   Solo aparecen progresivamente la fotografía
+   y el contenido textual.
+   ================================================== */
+
+.revelar {
+  animation: none;
+}
+
+.revelar .foto,
+.revelar .visionContent {
+  animation: aparecer 350ms ease-out both;
+}
+
+/* ==================================================
+   ERROR DE CARGA DE IMAGEN
+   ================================================== */
+
+.errorCard {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.errorCard .estadoImagen {
+  color: var(--vision-etiqueta);
+  border-color: var(--vision-borde);
+}
+
+.errorCard .reintentar {
+  color: var(--vision-etiqueta);
+  border-color: var(--vision-etiqueta);
+}
+
+/* ==================================================
+   SKELETON RESPONSIVO
+
+   Mantiene la proporción horizontal 21:9.
+   ================================================== */
+
+@media (max-width: 900px) {
+  .skeleton {
+    aspect-ratio: 1 / 0.665;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .skeleton {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .skeletonFoto {
+    position: relative;
+    height: auto;
+    aspect-ratio: 21 / 9;
+  }
+
+  .skeletonTexto {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 22px;
+    gap: 6px;
+  }
+}
+
+/* ==================================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .visionCard,
+  .foto,
+  .shimmer,
+  .skeletonTransformando,
+  .revelar,
+  .revelar .foto,
+  .revelar .visionContent {
+    animation: none;
+  }
+
+  .skeleton,
+  .skeletonFoto,
+  .skeletonTexto,
+  .ampliar {
+    transition: none;
+  }
+
+  .foto:hover .ampliar {
+    transform: none;
+  }
+}

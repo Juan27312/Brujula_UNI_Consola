@@ -1,0 +1,72 @@
+/* BRÚJULA UNI — Arrastre de la tarjeta completa.
+   Mantiene intactos los estilos institucionales de Item1.css. */
+.bpl-sort-row {
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.bpl-sort-row-active {
+  cursor: grab;
+  touch-action: none;
+}
+
+.bpl-sort-row-active:active { cursor: grabbing; }
+
+.bpl-sort-row-active .bpl-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.bpl-sort-row-active:hover .bpl-card {
+  border-color: #c7a7a3;
+  box-shadow: 0 8px 24px rgba(64, 34, 34, .09);
+}
+
+/* El hueco del elemento original se mantiene en la lista mientras se mueve su copia. */
+.bpl-sort-row-dragging {
+  opacity: .32;
+}
+.bpl-sort-row-dragging .bpl-card {
+  border: 2px dashed #aa7772;
+  background: #faf5f2;
+  animation: none !important;
+  box-shadow: none;
+}
+
+/* DragOverlay reproduce la tarjeta real y la levanta del plano de lectura. */
+.bpl-sort-overlay {
+  cursor: grabbing;
+  pointer-events: none;
+  transform: rotate(-.35deg);
+}
+.bpl-sort-overlay .bpl-card {
+  border: 1px solid #9e6660;
+  background: #fff;
+  box-shadow: 0 23px 65px rgba(34, 20, 24, .23), 0 4px 14px rgba(34, 20, 24, .10);
+  animation: none !important;
+}
+.bpl-sort-overlay .bpl-card-actions { pointer-events: none; }
+
+/* El usuario puede activar botones sin iniciar el arrastre. */
+.bpl-sort-row button,
+.bpl-sort-row a { cursor: pointer; touch-action: manipulation; }
+
+.bpl-sort-help {
+  margin: 0 0 14px;
+  color: #716c65;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bpl-sort-row-active:focus-visible {
+  outline: 2px solid #7d1914;
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpl-sort-row, .bpl-sort-row-active .bpl-card, .bpl-sort-overlay {
+    transition: none !important;
+  }
+  .bpl-sort-overlay { transform: none; }
+}
